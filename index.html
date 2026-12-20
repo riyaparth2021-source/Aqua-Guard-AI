@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqua Guard AI | Smart Water Monitoring</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f2f8fc;color:#17324d}
+header{background:linear-gradient(120deg,#063b68,#087eaa);color:white;padding:35px 8%}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{padding:55px 0 25px;max-width:700px}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.7;color:#e0f5ff}
+.tag{display:inline-block;background:#d9f7ff;color:#07547a;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:17px}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.section-title{font-size:25px;margin-bottom:8px;color:#084d78}
+.subtitle{color:#647b8e;margin-bottom:22px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-bottom:35px}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 5px 20px #163b5510;border:1px solid #e2edf4}
+.card .symbol{font-size:27px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:9px;color:#07547a}
+.card p{font-size:14px;line-height:1.6;color:#607587}
+.panel{background:white;border-radius:16px;padding:25px;margin-bottom:25px;box-shadow:0 5px 20px #163b5510;border:1px solid #e2edf4}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:20px 0}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px}
+input{width:100%;padding:12px;border:1px solid #cbdce8;border-radius:9px;font-size:16px}
+button{background:#087eaa;color:white;border:0;padding:13px 22px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#065d82}
+#result{margin-top:20px;padding:18px;border-radius:11px;background:#edf7fb;line-height:1.6}
+.normal{border-left:5px solid #159b70!important;background:#eaf8f1!important}
+.warning{border-left:5px solid #e49a28!important;background:#fff5e5!important}
+.result-title{font-weight:bold;font-size:19px;margin-bottom:5px}
+.chart-area{height:230px;width:100%;margin-top:18px}
+canvas{width:100%;height:100%}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #e5edf2}
+th{color:#07547a;background:#f0f7fb}
+.status-normal{color:#12835e;font-weight:bold}
+.status-warning{color:#c27a13;font-weight:bold}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.step{background:#eff8fc;padding:18px;border-radius:12px;text-align:center}
+.step strong{display:block;color:#087eaa;margin-bottom:8px}
+footer{text-align:center;padding:28px;background:#073b62;color:#dceef7;font-size:13px;line-height:1.7;margin-top:40px}
+.small{font-size:12px;color:#718596;margin-top:12px;line-height:1.6}
+@media(max-width:600px){.hero h1{font-size:32px}nav a{margin-left:8px}}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">💧 AQUA GUARD AI</div>
+<div>
+<a href="#features">Features</a>
+<a href="#monitor">Dashboard</a>
+<a href="#about">How it works</a>
+</div>
+</nav>
+<div class="hero">
+<div class="tag">SMART WATER CONSERVATION</div>
+<h1>Every Drop Matters.</h1>
+<p>An AI-based water monitoring concept designed to identify unusual water usage, detect possible leakage patterns and encourage smarter water conservation.</p>
+</div>
+</header>
+
+<main>
+<section id="features">
+<h2 class="section-title">What Aqua Guard AI Offers</h2>
+<p class="subtitle">A smarter approach to monitoring water usage and reducing unnecessary water loss.</p>
+<div class="cards">
+<div class="card"><div class="symbol">📊</div><h3>Water Monitoring</h3><p>Observes water flow and pressure readings to understand usage patterns.</p></div>
+<div class="card"><div class="symbol">🤖</div><h3>AI-Based Analysis</h3><p>Uses pattern analysis to identify readings that may indicate unusual water usage.</p></div>
+<div class="card"><div class="symbol">🔔</div><h3>Leakage Alerts</h3><p>Displays a warning when the entered readings match a possible leakage pattern.</p></div>
+<div class="card"><div class="symbol">🌱</div><h3>Water Conservation</h3><p>Encourages early attention to possible leaks and responsible water use.</p></div>
+</div>
+</section>
+
+<section class="panel" id="monitor">
+<h2 class="section-title">Water Monitoring Dashboard</h2>
+<p class="subtitle">Enter sample readings below to test the Aqua Guard AI demonstration.</p>
+<div class="inputs">
+<div><label for="flow">Water Flow Rate (L/min)</label><input id="flow" type="number" min="0" max="100" step="0.1" value="18"></div>
+<div><label for="pressure">Water Pressure (bar)</label><input id="pressure" type="number" min="0" max="10" step="0.1" value="1.2"></div>
+<div><label for="hour">Hour of the Day (0–23)</label><input id="hour" type="number" min="0" max="23" step="1" value="3"></div>
+</div>
+<button onclick="analyse()">Analyse Water Readings</button>
+<div id="result" class="warning">
+<div class="result-title">⚠️ Possible Leakage</div>
+The sample readings indicate an unusual water usage pattern. Please check the readings and inspect the water system.
+</div>
+<p class="small">Demonstration note: This website uses a simplified rule-based example inspired by the project's simulated dataset. It is not connected to physical sensors or the separately trained Python model.</p>
+</section>
+
+<section class="panel">
+<h2 class="section-title">Water Usage Overview</h2>
+<p class="subtitle">Visual representation of the latest sample readings.</p>
+<div class="chart-area"><canvas id="chart"></canvas></div>
+</section>
+
+<section class="panel">
+<h2 class="section-title">Monitoring History</h2>
+<p class="subtitle">Previous sample analyses made during this website session.</p>
+<table>
+<thead><tr><th>Flow (L/min)</th><th>Pressure (bar)</th><th>Hour</th><th>Result</th></tr></thead>
+<tbody id="history">
+<tr><td>18</td><td>1.2</td><td>3</td><td class="status-warning">Possible Leakage</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="panel" id="about">
+<h2 class="section-title">How Aqua Guard AI Works</h2>
+<p class="subtitle">The proposed system follows a simple five-stage process.</p>
+<div class="steps">
+<div class="step"><strong>01 · Collect</strong><p>Water flow sensors collect readings.</p></div>
+<div class="step"><strong>02 · Process</strong><p>Readings are organised for analysis.</p></div>
+<div class="step"><strong>03 · Analyse</strong><p>AI examines usage patterns.</p></div>
+<div class="step"><strong>04 · Alert</strong><p>Possible leakage is highlighted.</p></div>
+<div class="step"><strong>05 · Respond</strong><p>Users investigate and take action.</p></div>
+</div>
+</section>
+
+<section class="panel">
+<h2 class="section-title">Our Goal</h2>
+<p class="subtitle">Aqua Guard AI aims to support responsible water management by making unusual water usage easier to notice. Through intelligent monitoring concepts and timely alerts, the project promotes awareness and contributes to the goal of clean water and sanitation.</p>
+<strong style="color:#087eaa">SDG 6 – Clean Water and Sanitation</strong>
+</section>
+</main>
+
+<footer>
+<strong>AQUA GUARD AI</strong><br>
+Smart Monitoring · Early Awareness · Water Conservation<br>
+Grade 11 Individual AI Project
+</footer>
+
+<script>
+let historyCount = 0;
+
+function analyse(){
+ const flow = Number(document.getElementById("flow").value);
+ const pressure = Number(document.getElementById("pressure").value);
+ const hour = Number(document.getElementById("hour").value);
+ const result = document.getElementById("result");
+
+ if(!Number.isFinite(flow)||!Number.isFinite(pressure)||!Number.isFinite(hour)||flow<0||pressure<0||hour<0||hour>23||document.getElementById("flow").value===""||document.getElementById("pressure").value===""||document.getElementById("hour").value===""){
+  result.className="";
+  result.innerHTML="<div class='result-title'>Please check your inputs</div>Enter valid non-negative readings and an hour between 0 and 23.";
+  return;
+ }
+
+ const possibleLeak = (flow>14 && hour<6) || pressure<1.5;
+ const status = possibleLeak ? "Possible Leakage" : "Normal";
+ result.className = possibleLeak ? "warning" : "normal";
+ result.innerHTML = possibleLeak
+ ? "<div class='result-title'>⚠️ Possible Leakage Detected</div>The entered readings match an unusual usage pattern. Please inspect the water system. This is a demonstration alert, not a confirmed leak."
+ : "<div class='result-title'>✓ Normal Usage Pattern</div>The entered readings do not match the demonstration's possible-leakage rules.";
+
+ const row = document.createElement("tr");
+ row.innerHTML = `<td>${flow.toFixed(1)}</td><td>${pressure.toFixed(1)}</td><td>${hour}</td><td class="${possibleLeak?'status-warning':'status-normal'}">${status}</td>`;
+ document.getElementById("history").prepend(row);
+ drawChart(flow,pressure);
+ historyCount++;
+}
+
+function drawChart(flow,pressure){
+ const canvas=document.getElementById("chart");
+ const ctx=canvas.getContext("2d");
+ const w=canvas.width=canvas.clientWidth*2;
+ const h=canvas.height=canvas.clientHeight*2;
+ ctx.clearRect(0,0,w,h);
+ const values=[flow,pressure*4];
+ const labels=["Flow Rate","Pressure × 4"];
+ const max=Math.max(20,...values)*1.2;
+ const barW=w/5;
+ ctx.font="28px Arial";
+ values.forEach((v,i)=>{
+  const x=w*(i+1)/3-barW/2;
+  const bh=(v/max)*(h-100);
+  ctx.fillStyle=i===0?"#0796bd":"#27b6a5";
+  ctx.fillRect(x,h-65-bh,barW,bh);
+  ctx.fillStyle="#17324d";
+  ctx.textAlign="center";
+  ctx.fillText(v.toFixed(1),x+barW/2,h-78-bh);
+  ctx.fillText(labels[i],x+barW/2,h-25);
+ });
+}
+
+drawChart(18,1.2);
+</script>
+</body>
+</html>
